@@ -1,9 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <link
       rel="icon"
       type="image/png"
@@ -12,6 +11,7 @@
     />
     <link rel="stylesheet" href="./css/style.css" />
     <title>Frontend Mentor | Pod request access landing page</title>
+    <script src="./js/script.js" defer></script>
   </head>
   <body>
     <main class="main">
@@ -25,19 +25,55 @@
           your podcast to Spotify, Apple Podcasts, Google Podcasts, Pocket Casts
           and more!
         </p>
-        <form action="">
+        <div class="icons">
+          <img src="./assets/desktop/spotify.svg" alt="" />
+          <img src="./assets/desktop/apple-podcast.svg" alt="" />
+          <img src="./assets/desktop/google-podcasts.svg" alt="" />
+          <img src="./assets/desktop/pocket-casts.svg" alt="" />
+        </div>
+
+        <form id="accessForm" novalidate>
           <div class="input">
-            <input type="email" placeholder="Email address" />
-            <button class="btn">Request access</button>
+            <label for="email" class="sr-only">Email address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Email address"
+              autocomplete="email"
+              aria-required="true"
+              aria-invalid="false"
+            />
+
+            <button class="btn" type="submit">Request access</button>
           </div>
         </form>
+        <p
+          id="message"
+          class="message"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
       </section>
       <section class="hero">
-        <img src="./assets/desktop/image-host.jpg" alt="" />
+        <div class="img-src" alt=""></div>
       </section>
       <section class="dots">
         <img src="./assets/desktop/bg-pattern-dots.svg" alt="" />
       </section>
     </main>
+    <footer class="attribution">
+      <span class="separator" aria-hidden="true"> • </span>
+      Coded by
+      <a
+        href="https://www.frontendmentor.io/profile/yehudahason"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        @Yehuda Hason
+      </a>
+      <span class="year" aria-hidden="true"> 2026 </span>
+    </footer>
   </body>
 </html>

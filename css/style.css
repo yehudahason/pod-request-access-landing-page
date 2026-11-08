@@ -13,134 +13,386 @@ html {
 
 :root {
   --text1: 300 48px/1.2 "Chivo";
+  --text1m: 300 32px/1.2 "Chivo";
   --text2: 300 18px/1.5 "Chivo";
+  --text2m: 300 14px/1.5 "Chivo";
   --text3: 700 14px/2 "Chivo";
+  --text4: 700 12px "Chivo";
   --green: #54e6af;
+  --greenhover: #8dfed3;
 
-  --blue-950: #121725;
+  --blue-950: rgb(18, 23, 37);
   --blue-900: #2c344b;
   --blue-600: #5a668a;
   --blue-300: #c2cbe5;
 
   --white: #ffffff;
   --red: #fb3e3e;
+  font-size: 16px;
 }
 
 body {
-  background-color: rgb(49, 38, 38);
-  min-height: 100vh;
+  background: url("../assets/mobile/image-host.jpg") center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+html,
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* Mobile First */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 .main {
-  position: relative;
+  background: rgba(18, 23, 37, 0.8);
   width: 100%;
-  min-height: 100vh;
-  margin: 0;
+  min-height: 130vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+  flex-direction: column;
+  padding: 36px;
   overflow: hidden;
-  background-color: var(--blue-950);
 }
 
 .logo {
-  top: 50px;
-  right: 50px;
+  height: 56px;
 }
 .dots {
-  position: absolute;
-  bottom: 50px;
-  right: -20px;
+  display: none;
 }
 .hero {
-  position: absolute;
-  top: 153px;
-  right: -64px;
-  width: 960px;
-  height: 654px;
+  display: none;
 }
-.hero img {
-  width: 100%;
-  height: 100%;
-  /* position: cover; */
+.main .content {
+  margin-top: -40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  min-height: auto;
+  width: clamp(280px, 90vw, 400px);
+  overflow: hidden;
+}
+.content h1 {
+  font: var(--text1m);
+  color: var(--green);
+  text-transform: uppercase;
+}
+h1 span {
+  color: var(--white);
 }
 
-.content {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  flex-direction: column;
-  position: absolute;
-  gap: 4rem;
-  width: 550px;
-  height: 550px;
-  z-index: 3;
-  background-color: var(--blue-950);
-  color: var(--green);
-}
-form {
-  width: 448px;
-  height: 52px;
-}
 .content p {
-  font: var(--text2);
+  font: var(--text2m);
   color: var(--blue-300);
 }
-.input {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--blue-900);
-  border-radius: 26px;
-  padding: 1px 2px;
-  width: 100%;
-  height: 100%;
+
+#message {
+  margin-top: -28px;
+  font: var(--text4);
+  color: red;
 }
-.input input {
-  flex: 1;
-  background: transparent;
-  outline: none;
+form {
+  width: 95%;
+  margin: 10px 20px;
+  height: 96px;
+}
+form .input {
   height: 100%;
-  border: none;
-  padding: 8px 24px;
-  font: var(--text3);
-  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   border-radius: 26px;
 }
 
-button.btn {
-  border-radius: 26px;
+.input input {
+  width: 100%;
   height: 44px;
-  width: 172px;
-  padding: 8px;
-  font: var(--text3);
-  color: var(--blue-950);
+  border-radius: 26px;
+  padding: 5px 28px;
+  border: none;
+  color: var(--white);
+  background-color: var(--blue-900);
+  font-size: 1.1rem;
+  outline: none;
+}
+.input input:focus {
+  outline: none;
+  box-shadow: none;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  /* This ensures the cursor remains visible and white */
+  caret-color: var(--white) !important;
+
+  -webkit-box-shadow: 0 0 0 1000px var(--blue-900) inset !important;
+  -webkit-text-fill-color: var(--white) !important;
+
+  transition: background-color 5000s ease-in-out 0s;
+}
+.input .btn {
+  height: 44px;
+  border-radius: 26px;
   background-color: var(--green);
+  color: var(--blue-950);
+  font: var(--text3);
+}
+
+.input .btn:hover {
+  background-color: var(--greenhover);
+}
+.input.active input {
+  outline: none;
+  border: 2px solid red;
+}
+
+.icons {
+  width: clamp(280px, 90vw, 400px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 17px;
+  gap: clamp(3px, 4vw, 20px);
+}
+
+.icons img {
+  max-height: 17px;
+  max-width: 65px;
+}
+
+.attribution {
+  background: rgba(18, 23, 37, 0.8);
+  width: 100%;
+  height: auto;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+
+  color: burlywood;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Links */
+.attribution a {
+  margin: 0 0.25rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: rgb(230, 82, 28);
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.attribution a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Separator dot */
+.separator {
+  margin: 0 0.5rem;
+  opacity: 0.6;
+}
+
+/* Year flicker effect */
+.year {
+  margin-left: 0.5rem;
+  font-weight: 600;
+  display: inline-block;
+  animation: flicker 1s step-end infinite;
+  color: rgb(219, 89, 42);
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (min-width: 768px) {
+  body {
+    background-color: var(--blue-950);
+    background-image: none;
+  }
+  .main {
+    position: relative;
+    background-color: var(--blue-950);
+    padding: 0;
+  }
+
+  .logo {
+    position: absolute;
+    left: 44px;
+    top: 123px;
+    z-index: 4;
+  }
+  .dots {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 782px;
+    z-index: 4;
+    right: -122px;
+  }
+  .hero {
+    display: block;
+    position: absolute;
+    width: 491px;
+    height: 835px;
+    top: 0;
+    right: -31px;
+    z-index: 2;
+  }
+  .hero .img-src {
+    content: url("../assets/tablet/image-host.jpg");
+    width: 100%;
+    height: 100%;
+  }
+  .main .content {
+    margin-top: 0;
+    position: absolute;
+    background-color: var(--blue-950);
+    z-index: 3;
+    top: 275px;
+    width: 592px;
+    height: 564px;
+    align-items: flex-start;
+    text-align: left;
+    padding-right: 140px;
+    left: 44px;
+  }
+  .content h1 {
+    margin-top: 0;
+    font: var(--text1);
+  }
+  .content p {
+    font: var(--text2);
+    margin-bottom: 30px;
+  }
+
+  form {
+    margin-left: 0;
+  }
+  form .input {
+    margin-top: -30px;
+    flex-direction: row;
+    background-color: var(--blue-900);
+    align-items: center;
+    width: 448px;
+    height: 58px;
+    overflow: hidden;
+    padding: 2px;
+    border-radius: 30px;
+  }
+  .input input {
+    width: 62%;
+    height: 50px;
+    border: none;
+    border-radius: 30px;
+    overflow: hidden;
+  }
+  .input.active input {
+    border: none;
+  }
+
+  .input.active {
+    border: 2px solid red;
+  }
+  .input .btn {
+    width: 38%;
+    height: 50px;
+    border-radius: 30px;
+  }
+
+  #message {
+    margin: -89px auto 0 25px;
+    font: var(--text4);
+    color: red;
+  }
+  .icons {
+    position: absolute;
+    top: 535px;
+    transform: translateX(79px);
+    gap: 41px;
+  }
+  .icons img {
+    max-height: 30px;
+    max-width: 150px;
+  }
 }
 
 @media (min-width: 1200px) {
-  .main {
-    max-width: 1440px;
-    padding: 153px 0 153px 160px;
-  }
-  .content {
-    width: 736px;
-    height: 494px;
-    bottom: 153px;
-    left: 160px;
-    padding: 88px 71px 0 0;
-  }
-  .content p {
-    width: 68%;
-  }
-  .content h1 {
-    font: var(--text1);
-    text-transform: uppercase;
+  body {
+    background-color: var(--blue-950);
   }
 
-  .content h1 span {
-    color: white;
+  .main {
+    max-width: 1500px;
+  }
+  .hero {
+    position: absolute;
+    right: -55px;
+    top: 120px;
+    width: 960px;
+    height: 654px;
+  }
+
+  .hero .img-src {
+    content: url("../assets/desktop/image-host.jpg");
+    height: 100%;
+  }
+  .logo {
+    left: 160px;
+  }
+  .main .content {
+    position: absolute;
+    left: 160px;
+    top: 275px;
+    width: 736px;
+    height: 500px;
+    padding-right: 71px;
+  }
+
+  .main .content p {
+    padding-right: 217px;
+  }
+  .icons {
+    top: 471px;
+    z-index: 5;
   }
   .dots {
-    /* position: absolute; */
-    bottom: 95px;
-    right: 0px;
+    right: 12px;
+    top: 722px;
   }
 }
