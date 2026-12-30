@@ -93,7 +93,4 @@ The browser test suite covers keyboard navigation, validation feedback, focus ma
 
 ## Author
 
-Coded by **Yehuda Hason**.
-
-- [GitHub](https://github.com/yehudahason)
-- [Frontend Mentor](https://www.frontendmentor.io/profile/yehudahason)
+Coded by [Yehuda Hason](https://github.com/yehudahason).
