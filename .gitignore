@@ -14,3 +14,8 @@
 # Avoid your project being littered with annoying .DS_Store files!
 .DS_Store
 .prettierignore
+
+# Test dependencies and reports
+node_modules/
+playwright-report/
+test-results/
