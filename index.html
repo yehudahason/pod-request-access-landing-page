@@ -3,77 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="./assets/favicon-32x32.png"
-    />
+    <meta name="description" content="Publish your podcasts everywhere with Pod. Request access to get started." />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
     <link rel="stylesheet" href="./css/style.css" />
     <title>Frontend Mentor | Pod request access landing page</title>
-    <script src="./js/script.js" defer></script>
+    <script src="./js/script.js" type="module"></script>
   </head>
   <body>
     <main class="main">
-      <section class="logo">
-        <img src="./assets/desktop/logo.svg" alt="" />
-      </section>
-      <section class="content">
-        <h1>Publish your podcasts <span>everywhere.</span></h1>
-        <p>
+      <div class="logo">
+        <img src="./assets/desktop/logo.svg" alt="Pod" />
+      </div>
+
+      <section class="content" aria-labelledby="page-title">
+        <h1 id="page-title">Publish your podcasts <span>everywhere.</span></h1>
+        <p class="description">
           Upload your audio to Pod with a single click. We’ll then distribute
           your podcast to Spotify, Apple Podcasts, Google Podcasts, Pocket Casts
           and more!
         </p>
-        <div class="icons">
+
+        <!-- The platform names are already present in the description. -->
+        <div class="icons" aria-hidden="true">
           <img src="./assets/desktop/spotify.svg" alt="" />
           <img src="./assets/desktop/apple-podcast.svg" alt="" />
           <img src="./assets/desktop/google-podcasts.svg" alt="" />
           <img src="./assets/desktop/pocket-casts.svg" alt="" />
         </div>
 
-        <form id="accessForm" novalidate>
+        <form id="accessForm" aria-label="Request access" novalidate>
           <div class="input">
             <label for="email" class="sr-only">Email address</label>
-
             <input
               type="email"
               id="email"
               name="email"
               placeholder="Email address"
               autocomplete="email"
-              aria-required="true"
+              required
               aria-invalid="false"
+              aria-describedby="message"
             />
-
             <button class="btn" type="submit">Request access</button>
           </div>
+          <p id="message" class="message" role="status" aria-atomic="true"></p>
         </form>
-        <p
-          id="message"
-          class="message"
-          aria-live="polite"
-          aria-atomic="true"
-        ></p>
       </section>
-      <section class="hero">
-        <div class="img-src" alt=""></div>
-      </section>
-      <section class="dots">
+
+      <div class="hero" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 1200px)" srcset="./assets/desktop/image-host.jpg" />
+          <img src="./assets/tablet/image-host.jpg" alt="" />
+        </picture>
+      </div>
+      <div class="dots" aria-hidden="true">
         <img src="./assets/desktop/bg-pattern-dots.svg" alt="" />
-      </section>
+      </div>
     </main>
+
     <footer class="attribution">
       <span class="separator" aria-hidden="true"> • </span>
       Coded by
-      <a
-        href="https://www.frontendmentor.io/profile/yehudahason"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href="https://www.frontendmentor.io/profile/yehudahason" target="_blank" rel="noopener noreferrer">
         @Yehuda Hason
       </a>
-      <span class="year" aria-hidden="true"> 2026 </span>
+      <span class="year">2026</span>
     </footer>
   </body>
 </html>
